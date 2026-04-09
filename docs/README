@@ -1,0 +1,120 @@
+# GiftMate
+
+GiftMate is a modern web application that allows users to create and purchase **personalized gift boxes** based on occasion, interests, and budget.  
+The system automatically generates a recommended box using intelligent composition logic, and the user can then review, customize, and complete the purchase.
+
+---
+
+## 🚀 Project Structure
+
+This repository is organized as a **monorepo** containing:
+
+- **backend/** → Node.js + Express.js microservices  
+- **frontend-react/** → React.js frontend  
+- **infrastructure/** → Docker, Kubernetes, CI/CD files  
+- **docs/** → Project documentation (MVP vision, UX mapping, user stories)
+
+---
+
+## 🧩 Architecture Overview
+
+GiftMate follows a **microservices architecture**, connected through REST APIs and asynchronous communication.
+
+### Core technologies:
+- **Frontend:** React.js, Axios, React Router
+- **Backend:** Node.js + Express.js
+- **Database:** MySQL
+- **Messaging:** RabbitMQ
+- **Email Service:** Mailchimp API
+- **Containerization:** Docker
+- **Orchestration:** Kubernetes
+- **CI/CD:** GitHub Actions
+
+These choices allow scalability, separation of concerns, and efficient deployment workflows.
+
+---
+
+## 📦 Microservices (MVP)
+
+1. **Auth & User Service**  
+   User registration, login, authentication flows.
+
+2. **Catalog / Product Service**  
+   Product listing and details used to compose gift boxes.
+
+3. **Gift Composer / Recommendation Service**  
+   Receives occasion, interests, and budget, and generates an automatic gift box suggestion.
+
+4. **Order & Checkout Service**  
+   Cart, checkout, shipping information, payment logic, order saving.
+
+5. **Email / Notification Service**  
+   Sends confirmation emails and other notifications to users.
+
+---
+
+## 🧠 Frontend Structure (React.js)
+
+The frontend is developed using **React.js**, following a clean and modular folder structure to keep the codebase maintainable and scalable.
+
+
+### ✨ Naming conventions
+
+- **React components:** use `PascalCase`  
+  Examples: `CreateGiftWizard.jsx`, `LoginPage.jsx`, `OrderDetailPage.jsx`
+
+- **Routes:** use `kebab-case`  
+  Examples: `/create-gift`, `/checkout`, `/orders`, `/orders/:orderId`
+
+- **Folders:** organized by domain/feature  
+  Examples: `auth`, `wizard`, `catalog`, `cart`, `orders`
+
+- **Files:** one component per file, filename matches component name.
+
+### 🔌 API Communication
+
+All HTTP calls must use **Axios**.
+
+- Create a central Axios instance in  
+  `services/api/axiosInstance.js`
+
+- Store all backend endpoints in a config file:  
+  `services/api/endpoints.js`
+
+### 🔐 Environment variables
+
+Use environment files to manage sensitive data and API URLs:
+.env
+.env.development
+.env.production
+
+
+### 🧱 Component philosophy
+
+- Components must be **small, reusable, single-responsibility**
+- Shared UI elements go into `components/common`
+- Layout components go in `components/layout`
+- Avoid unnecessary global state
+- Use **Context API** or simple local state for MVP
+
+### 🧭 Routing
+
+Routing is handled using **React Router**.
+
+- Main routing logic inside:  
+  `router/AppRouter.jsx`
+
+- Pages placed inside `pages/` organized by domain  
+  Examples:
+  - `pages/auth/LoginPage.jsx`
+  - `pages/wizard/CreateGiftWizardPage.jsx`
+  - `pages/orders/OrdersListPage.jsx`
+
+
+
+
+
+
+
+
+

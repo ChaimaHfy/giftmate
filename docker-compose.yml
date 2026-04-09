@@ -1,0 +1,160 @@
+name : giftmate
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: giftmate-mysql
+    restart: unless-stopped
+    environment:
+      # MySQL credentials for local dev
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: giftmate
+      MYSQL_USER: giftmate
+      MYSQL_PASSWORD: giftmate
+    ports:
+      # Use 3307 on host to avoid conflicts with XAMPP MySQL (3306)
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: giftmate-rabbitmq
+    restart: unless-stopped
+    ports:
+      # AMQP
+      - "5672:5672"
+      # Management UI
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics","-q","ping"]
+      interval: 5s  
+      timeout: 5s
+      retries: 20
+      
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: giftmate-mailpit
+    restart: unless-stopped
+    ports:
+      # SMTP
+      - "1025:1025"
+      # Web UI
+      - "8025:8025"
+
+  user-service:
+    build:
+      context: ./backend/user-service
+      dockerfile: Dockerfile
+    container_name: giftmate-user-service
+    depends_on:
+      - db
+      - rabbitmq
+      - mailpit
+    env_file:
+      - ./.env.docker
+    expose:
+      # English comment: internal-only; reachable from api-gateway via http://user-service:3001
+      - "3001"
+
+
+  product-catalog-service:
+    build:
+      context: ./backend/product-catalog-service
+      dockerfile: Dockerfile
+    container_name: giftmate-product-catalog-service
+    depends_on:
+      - db
+      - rabbitmq
+      - mailpit
+    env_file:
+      - ./.env.docker
+    expose:
+      - "3002"
+
+  order-service:
+    build:
+      context: ./backend/order-service
+      dockerfile: Dockerfile
+    container_name: giftmate-order-service
+    depends_on:
+      - db
+      - rabbitmq
+      - mailpit
+    env_file:
+      - ./.env.docker
+    expose:
+      # English comment: internal-only; reachable from api-gateway via http://order-service:3003
+      - "3003"
+
+
+  gift-builder-service:
+    build:
+      context: ./backend/gift-builder-service
+      dockerfile: Dockerfile
+    container_name: giftmate-gift-builder-service
+    depends_on:
+      - db
+      - rabbitmq
+      - mailpit
+    env_file:
+      - ./.env.docker
+    expose:
+      # English comment: internal-only; reachable from api-gateway via http://gift-builder-service:3004
+      - "3004"
+
+
+  email-service:
+    build:
+      context: ./backend/email-service
+      dockerfile: Dockerfile
+    container_name: giftmate-email-service
+    depends_on:
+       rabbitmq:
+        condition: service_healthy
+      
+      
+    restart: unless-stopped
+    env_file:
+      - ./.env.docker
+    expose:
+      # English comment: internal-only; reachable from api-gateway via http://email-service:3005
+      - "3005"
+
+
+  api-gateway:
+    build:
+      context: ./backend/api-gateway
+      dockerfile: Dockerfile
+    container_name: giftmate-api-gateway
+    depends_on:
+      - user-service
+      - product-catalog-service
+      - order-service
+      - gift-builder-service
+      - email-service
+    env_file:
+      - ./.env.docker
+    ports:
+      - "4000:4000"
+  frontend:
+    build:
+      context: ./frontend-react
+      dockerfile: Dockerfile
+    container_name: giftmate-frontend
+    depends_on:
+      - api-gateway
+    ports:
+      - "5173:5173"
+    environment:
+      # English comment: This value is used by the browser, so it must be reachable from your PC
+      - VITE_API_BASE_URL=http://localhost:4000
+    volumes:
+      # English comment: Hot reload (edit files on host -> container sees changes)
+      - ./frontend-react:/app
+      - /app/node_modules
+
+
+volumes:
+  db_data:

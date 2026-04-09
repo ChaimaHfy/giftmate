@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: giftmate-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: giftmate
+      MYSQL_USER: giftmate
+      MYSQL_PASSWORD: giftmate
+    ports:
+      - "3307:3306"  # host:container
+    volumes:
+      - db_data:/var/lib/mysql
+
+  user-service:
+    build:
+      context: ./backend/user-service
+      dockerfile: Dockerfile
+    container_name: giftmate-user-service
+    depends_on:
+      - db
+    environment:
+      # Node.js env vars used by user-service
+      NODE_ENV: production
+      USER_SERVICE_PORT: 3001
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      MYSQL_USER: giftmate
+      MYSQL_PASSWORD: giftmate
+      MYSQL_DB: giftmate
+      JWT_SECRET: supersecretjwt           # puoi allinearlo al tuo .env
+    ports:
+      - "3001:3001"  # host:container
+
+volumes:
+  db_data:

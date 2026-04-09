@@ -1,0 +1,59 @@
+# GiftMate – Frontend User Stories
+
+Format:  
+“As a [type of user], I want [action] so that [benefit].”
+
+---
+
+## 1. Auth (registration, login, logout)
+
+1. As a visitor, I want to create an account with email and password so that I can save my orders.
+2. As a registered user, I want to log in with email and password so that I can access my personal area.
+3. As a logged-in user, I want to log out so that I can safely use the app on shared devices.
+4. As a registered user, I want to recover my password so that I can access my account if I forget it.
+
+---
+
+## 2. Gift box creation wizard
+
+5. As a logged-in user, I want to choose the occasion for the gift so that I receive suitable recommendations.
+6. As a logged-in user, I want to provide interests of the gift recipient so that the box becomes personalized.
+7. As a logged-in user, I want to set a maximum budget so that I don’t spend more than planned.
+8. As a logged-in user, I want to see an automatically generated gift box suggestion so that I can choose quickly.
+9. As a logged-in user, I want to see a clear summary of the suggested box (products, prices) so that I know what I am buying.
+
+---
+
+## 3. Catalog and box editing
+
+10. As a logged-in user, I want to view the product catalog so that I know what items are available.
+11. As a logged-in user, I want to open a product detail page so that I can evaluate its suitability.
+12. As a logged-in user, I want to remove items from the suggested box so that it fits the recipient better.
+13. As a logged-in user, I want to add catalog products to the suggested box so that I can customize it further.
+14. As a logged-in user, I want to see the box total price updated in real time so that I monitor my spending.
+
+---
+
+## 4. Cart and checkout
+
+15. As a logged-in user, I want to add the selected box to the cart so that I can purchase it later.
+16. As a logged-in user, I want to see a cart summary so that I can review my box before paying.
+17. As a logged-in user, I want to edit or remove the box from the cart so that I can fix errors before checkout.
+18. As a logged-in user, I want to enter shipping information so that the gift can be delivered properly.
+19. As a logged-in user, I want to choose a payment method (even mocked) so that I can complete the purchase.
+20. As a logged-in user, I want to see a confirmation message on screen so that I know the order succeeded.
+
+---
+
+## 5. Order dashboard
+
+21. As a logged-in user, I want to see a list of my past orders so that I have a purchase history.
+22. As a logged-in user, I want to open a single order detail page so that I know what I bought.
+23. As a logged-in user, I want to see the order status so that I know its progress.
+
+---
+
+## 6. Emails / notifications
+
+24. As a logged-in user, I want to receive an email confirmation after completing an order so that I have written proof.
+25. As a logged-in user, I want to be notified via email if there are issues with my order (future version).

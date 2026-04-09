@@ -1,0 +1,7 @@
+# English comment: Avoid copying heavy/unnecessary files into the image
+node_modules
+dist
+build
+.git
+.vscode
+.DS_Store

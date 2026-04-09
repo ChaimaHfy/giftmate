@@ -1,0 +1,65 @@
+# GiftMate – Microservices and UX/Frontend Mapping
+
+This document connects each microservice with the user experience and the related React screens.
+
+## 1. Microservices list (MVP)
+
+1. Auth & User Service  
+2. Catalog / Product Service  
+3. Gift Composer / Recommendation Service  
+4. Order & Checkout Service  
+5. Email / Notification Service  
+
+---
+
+## 2. Microservices → UX → React screens mapping
+
+| Microservice                          | User-facing role                                                                     | Main React screens                                      |
+|---------------------------------------|--------------------------------------------------------------------------------------|----------------------------------------------------------|
+| **Auth & User Service**               | Allows user registration, login, logout, and user profile access.                    | `RegisterPage`, `LoginPage`, `ProfilePage`              |
+| **Catalog / Product Service**         | Provides product list and product details.                                           | `ProductListPage`, `ProductDetailPage`                  |
+| **Gift Composer / Recommendation Service** | Generates a gift box suggestion based on occasion, interests, and budget.      | `CreateGiftWizardPage` (steps 1–3), `SuggestedBoxPage`  |
+| **Order & Checkout Service**          | Manages cart, checkout, shipping, payment, and order creation.                       | `CartPage`, `CheckoutPage`, `OrderSummaryPage`          |
+| **Email / Notification Service**      | Sends order confirmation emails to users.                                            | No dedicated screen; integrated into `OrderSummaryPage` |
+
+---
+
+## 3. Screen details (user flow → microservice)
+
+### 3.1 RegisterPage / LoginPage
+- User can create an account and log in.  
+- Calls: **Auth & User Service**
+
+### 3.2 CreateGiftWizardPage
+- Step 1: Select gift occasion  
+- Step 2: Specify interests  
+- Step 3: Set budget  
+- Sends all info to **Gift Composer Service** → returns suggested gift box
+
+### 3.3 SuggestedBoxPage
+- Displays the generated gift box (products + total price)  
+- User can:
+  - Accept the box and add to cart  
+  - Optionally edit the box (interacts with **Catalog Service**)
+
+### 3.4 ProductListPage / ProductDetailPage
+- Shows catalog products and single product details  
+- Calls: **Catalog / Product Service**
+
+### 3.5 CartPage
+- Shows the current gift box and items  
+- Calls: **Order & Checkout Service**
+
+### 3.6 CheckoutPage
+- User enters shipping + payment info  
+- On confirm:
+  - Creates order via **Order & Checkout Service**
+  - Triggers email via **Email / Notification Service**
+
+### 3.7 OrderSummaryPage
+- Confirms the order  
+- Shows message that the confirmation email has been sent
+
+### 3.8 OrdersListPage / OrderDetailPage
+- Shows order history and order details  
+- Calls: **Order & Checkout Service**
